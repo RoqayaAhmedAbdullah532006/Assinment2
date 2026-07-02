@@ -1,0 +1,526 @@
+/* ================= بداية الموقع ================= */
+
+/* تصفير الهوامش والمسافات الافتراضية لكل العناصر */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= سكشن Home ================= */
+
+/* أول سكشن وفيه صورة الخلفية */
+.Home{
+   min-height: 100vh;
+   background-image: url(../imgs/drew-coffman-1872.jpg);
+   background-position: center center;
+   background-size: cover;
+   background-repeat: no-repeat;
+}
+
+/* الناف بار */
+.navbar{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px 5%;
+    position: fixed;
+    margin-top: 10px;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* لينكات الناف بار */
+.navbar ul{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    margin-left: auto;
+    font-size: 20px;
+}
+
+/* شكل اللينكات */
+.navbar ul li a{
+    color: white;
+    text-decoration: none;
+}
+
+/* اللوجو */
+.navbar .logo img{
+    width: 50%;
+    filter: brightness(0) invert(1);
+}
+
+/* الكلام اللي في نص الهيدر */
+.Hero-Section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    color: white;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* تنسيق الفقرات */
+.Hero-Section p{
+    font-size: 17px;
+    font-family: "Alegreya Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal
+}
+
+/* عنوان Family Bakery */
+.Hero-Section h2{
+    font-size: 76px;
+    font-weight: normal;
+    font-family: "Alegreya", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+/* الديف اللي شايل الزرارين */
+.Btn{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* زرار Learn More */
+.btn-learn{
+    background-color:#8E7754 ;
+    color: white;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* زرار Contact Us */
+.btn-concat{
+    background-color: transparent;
+    color: white;
+    padding: 20px 50px;
+    border: 2px solid;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* تأثير الهوفر على الزرارين */
+.btn-learn:hover,
+.btn-concat:hover{
+    background-color: white;
+    color: #333;
+    border: 2px solid white;
+}
+
+/* شكل الماوس اللي تحت */
+.scroll{
+    display: flex;
+    justify-content: center;
+    width: 30px;
+    height: 45px;
+    border: 2px solid white;
+    border-radius: 20px;
+    position: relative; 
+    margin: 20px auto;
+    top: -40px;
+}
+
+/* الدائرة اللي بتتحرك */
+.dot{
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+    position:absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    animation: moveDown 2s infinite;
+}
+
+/* حركة الدائرة */
+@keyframes moveDown{
+    0% { top: 10px; opacity: 1; }
+    80% { top: 35px; opacity: 0; } 
+    100% { top: 10px; opacity: 0; }
+}
+
+/* الأيقونات الجانبية */
+.side-icon{
+    width: 40px;
+    position: fixed;
+    right: 0;
+    top: 30%;
+    background-color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    border: 5px solid white;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    color:#686868;
+    z-index: 999;
+}
+
+/* لون الأيقونة عند المرور عليها */
+.side-icon i:hover{
+    color: #1878d1;
+}
+
+/* الميديا كويري الخاصة بالهيدر */
+@media(max-width:768px){
+    .navbar{
+        flex-direction: column;
+        position: relative;
+    }
+    .navbar ul{
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 15px;
+    }
+    .Hero-Section h2{
+        font-size: 45px;
+    }
+    .Btn{
+        flex-direction: column;
+    }
+    .btn-learn,
+    .btn-concat{
+        width: 220px;
+    }
+    .side-icon{
+        display: none;
+    }
+}
+
+/* ================= سكشن About ================= */
+
+/* الديف اللي شايل الصورة والكلام */
+.about{
+    padding: 80px 5%;
+    background-color: rgb(230, 224, 224)
+}
+
+.about-component{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* الصورة */
+.about-img{
+    flex: 1;
+}
+
+.about-img img{
+    width: 100%;
+    height: auto;
+}
+
+/* محتوى السكشن */
+.about-content{
+    flex: 1;
+    display: flex;
+    align-items:flex-start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* الليستة */
+.we-do{
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+/* كل عنصر في الليستة */
+.we-do li{
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* الأيقونات */
+.we-do li i{
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d9d9d9;
+    border-radius: 50%;
+    color: #8E7754;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* الكلام */
+.we-do li span{
+    color: #686868;
+    font-family: "Alegreya Sans", sans-serif;
+    font-size: 17px;
+}
+
+/* عنوان السكشن */
+.about-content h2{
+    font-size:32px ;
+    font-weight: normal;
+    font-family: "Alegreya", serif;
+}
+
+/* الفقرات */
+.about-content p{
+    color:#686868 ;
+    font-family:"Alegreya Sans", sans-serif;;
+}
+
+/* الميديا كويري الخاصة بالـ About */
+@media(max-width:768px){
+    .about-component{
+        flex-direction: column;
+    }
+    .about-img,
+    .about-content{
+        width: 100%;
+    }
+    .about-img img{
+        width: 100%;
+    }
+}
+
+/* ================= سكشن Location ================= */
+
+/* السكشن كله */
+.location{
+    padding: 80px 5%;
+    background-color:rgb(230, 224, 224)
+}
+
+.location-component{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* الصورة */
+.location-img{
+    flex: 1;
+}
+
+.location-img img{
+    width: 100%;
+    height: auto;
+}
+
+/* الكلام */
+.location-content{
+    flex: 1;
+    display: flex;
+    align-items:flex-start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.location-content h2{
+    font-size:32px ;
+    font-weight: normal;
+    font-family: "Alegreya", serif;
+}
+
+.location-content p{
+    color:#686868 ;
+    font-family:"Alegreya Sans", sans-serif;
+}
+
+/* الميديا كويري الخاصة بالـ Location */
+@media(max-width:768px){
+    .location-component{
+        flex-direction: column-reverse;
+    }
+    .location-img,
+    .location-content{
+        width: 100%;
+    }
+    .location-img img{
+        width: 100%;
+    }
+}
+
+/* ================= سكشن Our Baking ================= */
+
+/* السكشن كله */
+.our-baking{
+    padding: 80px 5%;
+    display: flex;
+    text-align: center;
+    background-color: rgb(230, 224, 224);
+}
+
+/* عنوان السكشن */
+.b-content{
+    margin-bottom: 50px;
+}
+
+.b-content h2{
+    font-family: "Alegreya", serif;
+    font-weight: normal;
+    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.b-content p{
+    color:#686868 ;
+    font-family:"Alegreya Sans", sans-serif;
+}
+
+/* الديف اللي شايل الكروت */
+.baking{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-left: 20px;
+}
+
+/* كل كارت */
+.baking-item{
+    width: 32%;
+    text-align: center;
+    margin-left: auto;
+}
+
+/* صور المنتجات */
+.baking-item img{
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+/* عنوان المنتج */
+.baking-item h3{
+    margin: 25px 0 15px;
+    font-family: "Alegreya", serif;
+    font-weight: normal;
+}
+
+/* وصف المنتج */
+.baking-item p{
+    line-height: 1.8;
+    color: #686868;
+    font-family:"Alegreya Sans", sans-serif;
+}
+
+/* الميديا كويري الخاصة بالـ Baking */
+@media(max-width:768px){
+    .baking{
+        flex-direction: column;
+        margin-left: 0;
+    }
+    .baking-item{
+        width: 100%;
+    }
+    .baking-item img{
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ================= سكشن Contact ================= */
+
+/* السكشن كله */
+.contact{
+    padding: 80px 5%;
+    background-color:rgb(230, 224, 224)
+}
+
+/* الديف اللي شايل الكلام والخريطة */
+.contact-component{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* مكان الخريطة */
+.contact-plan{
+    flex: 1;
+    margin-left: 60px;
+}
+
+/* الكلام */
+.contact-content{
+    flex: 1;
+    display: flex;
+    align-items:flex-start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* عنوان Our contact details */
+.list p{
+    margin-top: 20px;
+}
+
+/* الليستة */
+.we-dos{
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+/* كل عنصر في الليستة */
+.we-dos li{
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* الأيقونات */
+.we-dos li i{
+    width: 40px;
+    height: 40px;
+    background-color:#8E7754 ;
+    border: 1px solid #8E7754;
+    border-radius: 50%;
+    color: #ece6dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* الكلام */
+.we-dos li span{
+    color: #686868;
+    font-family: "Alegreya Sans", sans-serif;
+    font-size: 17px;
+}
+
+/* عنوان Contact Information */
+.contact-content h2{
+    font-size:32px ;
+    font-weight: normal;
+    font-family: "Alegreya", serif;
+    margin-bottom: 20px;
+}
+
+/* الفقرات */
+.contact-content p{
+    color:#686868 ;
+    font-family:"Alegreya Sans", sans-serif;
+    font-size: 1
